@@ -72,3 +72,20 @@ risk:      the overlap read and the insert happen in two separate calls, so two
            ADR in Part 9); the absence of "REFERENCES rooms(id)" is deliberate as the
            spec does not ask for it
 
+## Entry 4
+artifact:  app/models.py, app/service.py and the Task 2 commit (f4ec9e0)
+tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13
+prompts:   prompts/06-task2.txt
+review:    I read both files line by line. R3, R4, R5, R6 and R7 run in the same order
+           specified so the table will not change if a POST fails and the name will be
+           trimmed once, and the trimmed value is stored. I rejected the overlap check
+           with pydantic models since it is easy to keep error body as per R9 with plain
+           dictionaries. And the times are already formatted as a canonical "HH:MM".
+checks:    python tools/check_layers.py: FAILED, only L4 (app/main.py, app/routes.py
+           missing). python -m pytest tests/acceptance: 2 failed, 36 errors, all
+           ModuleNotFoundError: No module named 'app.main'.
+evidence:  the Task 2 diff and the R9 ordering in service.create_booking
+risk:      room_id 1.0 is rejected since it is not an int instance (that matches R3's
+           "integer" but is not as wide as D4's wording) and the acceptance suite does
+           not test this case
+
