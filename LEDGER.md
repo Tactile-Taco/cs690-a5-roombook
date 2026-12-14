@@ -89,3 +89,21 @@ risk:      room_id 1.0 is rejected since it is not an int instance (that matches
            "integer" but is not as wide as D4's wording) and the acceptance suite does
            not test this case
 
+## Entry 5
+artifact:  app/routes.py, app/main.py and the Task 3 commit (df47768)
+tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13
+prompts:   prompts/06-task3.txt
+review:    I read both files. The POST body is parsed from raw bytes, so a malformed body
+           gets the R9 body instead of the detail FastAPI would generate, and the DELETE
+           returns a 204 with an empty body. I rejected the usage of StaticFiles because
+           the spec mentions only three files that should be served and FileResponse
+           ensures that the frontend/ directory does not change. I have also checked
+           that the R9 handler works for both AppError and RequestValidationError.
+checks:    python tools/check_layers.py: L1-L5 OK; python -m pytest tests/acceptance:
+           38 passed
+evidence:  the Task 3 diff, R9 exception handlers
+risk:      three page routes are dependent on frontend/ directory layout, and a missing
+           file would lead to a 500. An unsupported method on the /api/bookings endpoint
+           would be handled by FastAPI and lead to the 405 body that we are not allowed
+           to use according to the spec
+
