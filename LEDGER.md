@@ -54,3 +54,21 @@ checks:    python tools/check.py tests: 38 collected, 0 passed, 38 failed or err
 evidence:  the a5-tests-locked tag plus evidence/permission-denied.md
 risk:      tests are checked only by reading them, not against the reference backend
 
+## Entry 3
+artifact:  app/repository.py and the Task 1 commit (a83a443)
+tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13
+prompts:   prompts/06-task1.txt
+review:    I read the whole file. One connection per call and explicit field serializers;
+           no SQL anywhere else. I accepted dropping REFERENCES rooms(id) because the
+           spec never asks for a foreign key and SQLite does not enforce it by default,
+           so nothing observable changes. I rejected a helper that returned dict(row)
+           because it leaks columns.
+checks:    python tools/check_layers.py: FAILED, only L4 (app/main.py, app/routes.py,
+           app/service.py, app/models.py missing). python -m pytest tests/acceptance:
+           2 failed, 36 errors, all ModuleNotFoundError: No module named 'app.main'.
+evidence:  the diff for Task 1 and the line "L1" of the file check_layers.py
+risk:      the overlap read and the insert happen in two separate calls, so two
+           simultaneous requests can potentially both pass R7 (that's addressed by the
+           ADR in Part 9); the absence of "REFERENCES rooms(id)" is deliberate as the
+           spec does not ask for it
+
