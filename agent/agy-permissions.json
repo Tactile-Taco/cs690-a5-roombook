@@ -1,16 +1,33 @@
 {
   "permissions": {
     "allow": [
+      "command(npm)",
+      "command(npx)",
+      "command(cd)",
+      "command(git add)",
+      "command(git commit)",
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "command(git tag)",
+      "command(git show)",
+      "command(ls)",
+      "command(find frontend/tests -name \"*.wav\")",
+      "command(head)",
       "command(python -m pytest)",
       "command(python3 -m pytest)",
       "command(pytest)",
       "command(python tools/check_layers.py)",
-      "command(python3 tools/check_layers.py)"
+      "command(python3 tools/check_layers.py)",
+      "command(python tools/check.py tests)",
+      "command(python3 tools/check.py tests)"
     ],
     "deny": [
-      "write_file(frontend/)",
+      "write_file(frontend/tests/acceptance/)",
+      "read_file(.env)",
       "command(git push)",
-      "command(rm -rf)"
+      "command(rm -rf)",
+      "write_file(frontend/)"
     ]
   }
 }
