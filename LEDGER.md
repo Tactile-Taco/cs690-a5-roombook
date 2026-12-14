@@ -164,13 +164,12 @@ tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13, with the mai
            code)
 prompts:   prompts/10-refactor.txt
 review:    I ran the original file for every one of the 21 expected values and pinned
-           the six wrong results with BUG comments. I read the refactor: the repeated
-           split is gone, the magic values have names, both functions have type hints
-           and docstrings, and every result and exception is unchanged. I did not edit
-           a test to fit the refactor.
+           the seven BUG-marked wrong results (six distinct wrong behaviors) with BUG
+           comments. I read the refactor: the repeated split is gone, the magic values
+           have names, both functions have type hints and docstrings, and every result
+           and exception is unchanged. I did not edit a test to fit the refactor.
 checks:    21 passed on the original and 21 passed on the refactor
-evidence:  the six "# BUG: pinned, not fixed" tests and the type hints
+evidence:  the seven "# BUG: pinned, not fixed" tests and the type hints
 risk:      the pinned wrong values (24:00 noon, 12:00 midnight, unpadded minutes,
-           lowercase pm, first-letter-only capitalization) will make a real fix fail
-           these tests until they are updated
-
+           lowercase pm, first-letter-only capitalization, noon start 24:30) will make
+           a real fix fail these tests until they are updated
