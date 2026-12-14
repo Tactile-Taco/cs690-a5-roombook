@@ -1,0 +1,1 @@
+Do Task 1 of docs/plan.md, and nothing else. Follow the instructions in AGENTS.md. Do not edit any tests, but at the end of the task, run "python tools/check_layers.py" and "python -m pytest tests/acceptance" using .venv/bin/python, and report the results of both.
