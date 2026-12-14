@@ -162,11 +162,19 @@ request they accept, accept a request they reject, or change a route, field, sta
 or error code. If you think a rule is missing, write it under "Proposed, not built" with
 your reason; it is not built in this assignment.
 
-- D1.
+- D1. A request that fails before a rule can run — a missing `date`, a non-integer `room_id` or booking `id`, malformed JSON, a missing field, or a field of the wrong JSON type — returns `422` with the R9 body and `error` `invalid_request`; a framework-generated `{"detail": ...}` body is never sent; this applies R2, R3, R8 and R9 and changes no accepted or rejected request.
+- D2. A query or path value is an integer exactly when Python's `int(value)` accepts the whole string; otherwise it is `422 invalid_request`, so `abc`, `1.0`, `1e0` and an empty value fail. A well-formed `room_id` outside 1 to 4 is `404 room_not_found`; a well-formed booking id that is not a current booking is `404 booking_not_found`; this applies R2, R6 and R8.
+- D3. `booked_by` is trimmed with Python's `str.strip()` (Unicode whitespace at both ends), and its length is the number of Unicode code points after trimming: length 1 to 40 is accepted, length 0 or 41 or more is `422 invalid_name`, and the trimmed string is stored and returned with its original case; this applies R4.
+- D4. The POST body must be a JSON object: `null`, an array, a string, a number or a boolean is `422 invalid_request`; `room_id` must be a JSON number with an integral value, so a JSON string such as `"1"` and a JSON boolean are not integers and give `422 invalid_request`; extra object fields are ignored, as R3 says; this applies R3.
+- D5. Booking ids are allocated monotonically and are not reused after a cancellation: `DELETE` of an id that is not a current booking is `404 booking_not_found` even if that number was used before; the spec requires uniqueness only among current bookings, so this tightens storage without changing any request the spec accepts; this applies R8 and section 2.
+- D6. Transport details do not change validation: the POST body is parsed as JSON even when `Content-Type` is absent, and `GET /api/bookings` ignores query parameters other than `date` and `room_id`; an empty or unparseable body is still `422 invalid_request`; this applies R2, R3 and R9.
 
 **Proposed, not built.**
 
-- (none yet)
+- `daily_limit`: `frontend/app.js` already maps `daily_limit` to "You already have 2
+  bookings on that day. Cancel one to book another.", but spec version 1 has no daily
+  limit in section 5 and no `daily_limit` row in section 6. Do not implement it before
+  Part 8. The product owner adds it as R11 in the order spec, test, code.
 
 ## 8. Change log
 
