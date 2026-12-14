@@ -123,7 +123,7 @@ risk:      The agents read the text reports only and cannot test any runtime beh
            Thus, a bug related to time or paths could be passing both reports.
 
 ## Entry 7
-artifact:  app/models.py and app/service.py
+artifact:  app/models.py and app/service.py (commit 6628ab9)
 tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13
 prompts:   prompts/08-r11.txt
 review:    I read the R11 diff. The count is done across all rooms of a date, after the R7
