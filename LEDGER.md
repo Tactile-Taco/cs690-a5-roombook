@@ -39,3 +39,18 @@ evidence:  list of questions Q1-Q11; deltas D1-D6
 risk:      questions left to be dealt with via normal reading: Q2 (GET precedence),
            Q10 (path resolution), Q11 (what to do with unsupported methods)
 
+## Entry 2
+artifact:  tests/acceptance/ plus the a5-tests-locked tag (commit c6409ab)
+tool:      Antigravity CLI 1.5.30 (agy) with test-writer subagent and default model,
+           2026-12-13
+prompts:   prompts/04-tests.txt and prompts/04-lock-test.txt
+review:    I read all 38 tests against the spec before the tag and checked every
+           boundary (3 hours, 08:00, 22:00, touching, 40/41 characters, 2031-02-30). I
+           kept the 38-test set and rejected the agent's extra happy-path variants. I
+           confirmed zero tests passed before the backend and that the 418 edit was
+           blocked by the write_file(tests/acceptance/) rule, not by the model.
+checks:    python tools/check.py tests: 38 collected, 0 passed, 38 failed or errored;
+           git diff a5-tests-locked -- tests/acceptance: empty
+evidence:  the a5-tests-locked tag plus evidence/permission-denied.md
+risk:      tests are checked only by reading them, not against the reference backend
+
