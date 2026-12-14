@@ -1,0 +1,1 @@
+Use the test-writer subagent to write acceptance tests for rules R1 to R10 of docs/spec.md, in tests/acceptance/. There is no backend code to test against yet. Do not test the tests with running them. Report tests by rule.
