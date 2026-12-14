@@ -1,0 +1,1 @@
+Run the reviewer subagent on files in app/ and the contract-checker subagent in parallel, then write their reports verbatim to evidence/review.md and evidence/contract-check.md, respectively. Don't fix any of the problems yet.
