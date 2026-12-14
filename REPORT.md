@@ -26,7 +26,7 @@ One row for every finding in `evidence/review.md` and `evidence/contract-check.m
 
 | # | Agent | Finding, in a few words | Fixed (commit SHA) or rejected (reason) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | contract-checker | page maps daily_limit, spec and backend do not define it | rejected (daily_limit is not in the spec; it becomes R11 in Part 8) |
 
 ## 5. The spec change (Part 8)
 
