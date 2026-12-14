@@ -122,3 +122,20 @@ evidence:  evidence/review.md, evidence/contract-check.md and REPORT.md question
 risk:      The agents read the text reports only and cannot test any runtime behavior.
            Thus, a bug related to time or paths could be passing both reports.
 
+## Entry 7
+artifact:  app/models.py and app/service.py
+tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13
+prompts:   prompts/08-r11.txt
+review:    I read the R11 diff. The count is done across all rooms of a date, after the R7
+           overlap check. The check uses strip().casefold() for both names to compare,
+           and the stored name has the original case. I cross-checked the order of the
+           R9 features, R3, R4, R5, R6, R7, R11, and accepted the failure of the single
+           locked test rather than change R11 for it.
+checks:    python -m pytest: 42 passed, 1 failed
+           (test_r2_orders_by_room_then_start); check_layers: L1-L5 OK
+evidence:  R11 is in docs/spec.md, there are 5 R11 tests, and they commit in the order
+           spec, tests, code
+risk:      locked test test_r2_orders_by_room_then_start now fails with R11 enabled
+           because it books "Ana" three times in one date, but we are okay with this
+           since the spec wins over the tests and the test is not allowed to be edited
+

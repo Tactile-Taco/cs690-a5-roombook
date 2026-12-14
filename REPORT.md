@@ -16,6 +16,14 @@ the backend's behavior the most, and what did you decide?
 Name one weak test you found before the lock and how you fixed it. Did any locked test
 turn out to be wrong later? If so, which test, which rule, and why.
 
+Before the lock, the agent's first pass produced 40 tests with extra happy-path variants
+(for example "rooms unchanged after booking and cancel" and a separate monotonic-id
+test); I replaced that set with the 38 canonical tests from `drafts/acceptance-tests.md`
+and checked every boundary by reading. After R11 was added, the locked test
+`test_r2_orders_by_room_then_start` turned out to conflict with the new rule: it creates
+three bookings for "Ana" on `2031-03-14`, so the third is now `409 daily_limit`. I did
+not edit the locked test; the spec wins, and that one test is expected to fail.
+
 ## 3. The plan (Part 5)
 
 What did you reject from the plan, or add to "Not in this change", and why?
