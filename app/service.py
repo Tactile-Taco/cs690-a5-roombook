@@ -162,29 +162,31 @@ def create_booking(db_path: str, payload: Any) -> dict[str, Any]:
     _validate_times(start_minutes, end_minutes)
     if not repository.room_exists(db_path, req.room_id):
         raise AppError(404, "room_not_found")
-    bookings_on_date = repository.list_bookings(db_path, req.date)
-    if any(
-        item["room_id"] == req.room_id
-        and _overlaps(req.start, req.end, item["start"], item["end"])
-        for item in bookings_on_date
-    ):
-        raise AppError(409, "overlap")
-    normalized_name = trimmed_name.casefold()
-    daily_count = sum(
-        1
-        for item in bookings_on_date
-        if item["booked_by"].strip().casefold() == normalized_name
-    )
-    if daily_count >= _MAX_DAILY_BOOKINGS:
-        raise AppError(409, "daily_limit")
-    return repository.create_booking(
-        db_path,
-        req.room_id,
-        req.date,
-        req.start,
-        req.end,
-        trimmed_name,
-    )
+    with repository.write_transaction(db_path) as conn:
+        bookings_on_date = repository.list_bookings(db_path, req.date, conn=conn)
+        if any(
+            item["room_id"] == req.room_id
+            and _overlaps(req.start, req.end, item["start"], item["end"])
+            for item in bookings_on_date
+        ):
+            raise AppError(409, "overlap")
+        normalized_name = trimmed_name.casefold()
+        daily_count = sum(
+            1
+            for item in bookings_on_date
+            if item["booked_by"].strip().casefold() == normalized_name
+        )
+        if daily_count >= _MAX_DAILY_BOOKINGS:
+            raise AppError(409, "daily_limit")
+        return repository.create_booking(
+            db_path,
+            req.room_id,
+            req.date,
+            req.start,
+            req.end,
+            trimmed_name,
+            conn=conn,
+        )
 
 
 def delete_booking(db_path: str, booking_id: int | str) -> None:
