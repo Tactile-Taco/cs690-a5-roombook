@@ -156,3 +156,21 @@ evidence:  ADR sections, BEGIN IMMEDIATE path
 risk:      busy-timeout failure path untested; the transaction now serializes all
            booking writes; test_r2_orders fails (R11)
 
+## Entry 9
+artifact:  tests/legacy/test_old_format.py, legacy/old_format.py, the
+           characterization commit (3ee7fdf) and the refactor commit (ab95dcb)
+tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13, with the main
+           agent (not the test-writer, whose rules forbid expected values from running
+           code)
+prompts:   prompts/10-refactor.txt
+review:    I ran the original file for every one of the 21 expected values and pinned
+           the six wrong results with BUG comments. I read the refactor: the repeated
+           split is gone, the magic values have names, both functions have type hints
+           and docstrings, and every result and exception is unchanged. I did not edit
+           a test to fit the refactor.
+checks:    21 passed on the original and 21 passed on the refactor
+evidence:  the six "# BUG: pinned, not fixed" tests and the type hints
+risk:      the pinned wrong values (24:00 noon, 12:00 midnight, unpadded minutes,
+           lowercase pm, first-letter-only capitalization) will make a real fix fail
+           these tests until they are updated
+
