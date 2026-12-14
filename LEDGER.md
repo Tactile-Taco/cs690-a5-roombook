@@ -139,3 +139,20 @@ risk:      locked test test_r2_orders_by_room_then_start now fails with R11 enab
            because it books "Ana" three times in one date, but we are okay with this
            since the spec wins over the tests and the test is not allowed to be edited
 
+## Entry 8
+artifact:  docs/adr/0001-serialize-overlap-check.md, app/repository.py,
+           app/service.py and the "Serialize overlap check" commit (8296eb6)
+tool:      Antigravity CLI 1.5.30 (agy), default model, 2026-12-13
+prompts:   prompts/09-concurrency.txt, prompts/09-serialize.txt
+review:    I chose BEGIN IMMEDIATE over the trigger and the slot table because it keeps
+           R7 and R11 in the service and needs no schema change. I read the diff: one
+           connection, BEGIN IMMEDIATE, ROLLBACK when the service raises, COMMIT only
+           on success, close in finally. I amended the ADR so the transaction covers
+           the R11 count too, because the same race could otherwise allow a third
+           booking.
+checks:    python -m pytest: 42 passed, 1 failed
+           (test_r2_orders_by_room_then_start); check_layers: L1-L5 OK
+evidence:  ADR sections, BEGIN IMMEDIATE path
+risk:      busy-timeout failure path untested; the transaction now serializes all
+           booking writes; test_r2_orders fails (R11)
+

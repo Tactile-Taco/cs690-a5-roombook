@@ -1,0 +1,1 @@
+Look at how app/service.py and app/repository.py check for an overlap and then insert a booking. Can two requests that arrive at the same moment both pass the check? List the ways to prevent it with SQLite, with one advantage and one cost each.
