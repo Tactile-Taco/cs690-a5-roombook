@@ -11,6 +11,7 @@ ERROR_MESSAGES: dict[str, str] = {
     "room_not_found": "Room not found.",
     "booking_not_found": "Booking not found.",
     "overlap": "That room is already booked during the requested time.",
+    "daily_limit": "You already have 2 bookings on that day. Cancel one to book another.",
 }
 
 

@@ -1,4 +1,4 @@
-"""Business rules and validation for RoomBook (R1 to R9)."""
+"""Business rules and validation for RoomBook (R1 to R11)."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ _MAX_NAME_LEN = 40
 _OPEN_MINUTES = 8 * 60
 _CLOSE_MINUTES = 22 * 60
 _MAX_DURATION_MINUTES = 180
+_MAX_DAILY_BOOKINGS = 2
 
 
 def _parse_int_param(value: int | str) -> int:
@@ -155,15 +156,27 @@ def list_bookings(
 
 
 def create_booking(db_path: str, payload: Any) -> dict[str, Any]:
-    """Validate and persist a booking in R9 precedence order (R3 to R7, R9)."""
+    """Validate and persist a booking in R9 precedence order (R3 to R7, R9, R11)."""
     req, start_minutes, end_minutes = _parse_booking_request(payload)
     trimmed_name = _validate_name(req.booked_by)
     _validate_times(start_minutes, end_minutes)
     if not repository.room_exists(db_path, req.room_id):
         raise AppError(404, "room_not_found")
-    existing = repository.list_bookings(db_path, req.date, room_id=req.room_id)
-    if any(_overlaps(req.start, req.end, item["start"], item["end"]) for item in existing):
+    bookings_on_date = repository.list_bookings(db_path, req.date)
+    if any(
+        item["room_id"] == req.room_id
+        and _overlaps(req.start, req.end, item["start"], item["end"])
+        for item in bookings_on_date
+    ):
         raise AppError(409, "overlap")
+    normalized_name = trimmed_name.casefold()
+    daily_count = sum(
+        1
+        for item in bookings_on_date
+        if item["booked_by"].strip().casefold() == normalized_name
+    )
+    if daily_count >= _MAX_DAILY_BOOKINGS:
+        raise AppError(409, "daily_limit")
     return repository.create_booking(
         db_path,
         req.room_id,
